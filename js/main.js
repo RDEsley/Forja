@@ -3,7 +3,7 @@
    FORJA — roteamento por hash, render, eventos e inicialização
    ============================================================ */
 
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.6.1';
 
 const ROUTES = {
   hoje: { tab: 'hoje', view: 'hoje' },
@@ -130,7 +130,11 @@ const app = {
         const nw = reg.installing;
         nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) offer(nw); });
       });
-      setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+      // procura versão nova a cada 30 min e sempre que o app volta para a tela
+      // (app instalado costuma ser retomado, não recarregado)
+      const check = () => reg.update().catch(() => {});
+      setInterval(check, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
     }).catch((e) => console.warn('SW', e));
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });

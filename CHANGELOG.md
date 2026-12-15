@@ -2,6 +2,10 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.6.1] — 2026-12-15
+### Alterado
+- O app procura atualização sempre que volta para a tela (além de a cada 30 min), para quem tem o app instalado receber a versão nova mais rápido.
+
 ## [1.6.0] — 2026-12-15
 ### Adicionado
 - Documentação: guia de uso, personalização, regras do plano, nuvem, arquitetura, formato dos dados, contribuição e privacidade.
