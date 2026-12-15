@@ -137,7 +137,7 @@ const views = {
     const req = w.exercises.filter((e) => !e.optional), opt = w.exercises.filter((e) => e.optional);
     const exCard = (e, i) => {
       const sug = logic.suggestUp(e), ls = lastStr(e);
-      return `<div class="ex-prev ${e.optional ? 'opt' : ''}" style="--i:${i}"><div class="ex-num">${i + 1}</div><div class="grow"><b>${esc(e.name)}</b>
+      return `<div class="ex-prev ${e.optional ? 'opt' : ''}" style="--i:${i}">${moves.has(e.id) ? `<button class="mv-thumb" data-act="howTo" data-id="${e.id}" aria-label="Como fazer ${esc(e.name)}">${moves.svg(e.id, 60)}</button>` : `<div class="ex-num">${i + 1}</div>`}<div class="grow"><b>${esc(e.name)}</b>
         <div class="small muted">${exTarget(e)} · descanso ${e.rest}s</div>
         ${ls ? `<div class="small last">${esc(ls)}</div>` : ''}${sug ? `<span class="tag up">↑ Suba a carga: tente ${fmt(sug.to, 1)} kg</span>` : ''}</div></div>`;
     };
@@ -176,7 +176,7 @@ const views = {
           <p class="small muted">${exTarget(e)} · descanso ${e.rest}s</p>${ls ? `<p class="small last">${esc(ls)}</p>` : ''}
           ${sug ? `<button class="tag up" data-act="applySug" data-ex="${e.id}" data-kg="${sug.to}">↑ Suba a carga: ${fmt(sug.to, 1)} kg (tocar p/ aplicar)</button>` : ''}</div>
           ${done ? `<span class="done-badge">${icon('check')}</span>` : ''}</div>
-        ${e.tip ? `<details class="tip"><summary>Dica de execução</summary><p>${esc(e.tip)}</p></details>` : ''}
+        ${moves.has(e.id) ? `<button class="btn ghost sm mt-s" data-act="howTo" data-id="${e.id}">${icon('play')} Como fazer</button>` : e.tip ? `<details class="tip"><summary>Dica de execução</summary><p>${esc(e.tip)}</p></details>` : ''}
         <div class="sets">
           <div class="set set-h ${timed ? 'timed' : ''}"><span>#</span>${timed ? '' : '<span>kg</span>'}<span>${timed ? 'segundos' : 'reps'}</span><span></span></div>
           ${sets.map((x, i) => `<div class="set ${timed ? 'timed' : ''} ${x.done ? 'done' : ''}">
@@ -222,6 +222,7 @@ const views = {
       <div class="row between center-v"><span class="small muted">Exercício ${idx + 1} de ${defs.length} · <span data-elapsed="${a.startedAt}"></span></span><button class="btn ghost sm" data-act="gymMode">Sair do modo</button></div>
       <h1 class="gym-name">${esc(e.name)}</h1>
       <p class="gym-target">${exTarget(e)} · ${e.rest}s</p>
+      ${moves.has(e.id) ? `<div class="mv-box" data-act="howTo" data-id="${e.id}">${moves.svg(e.id, 220)}</div>` : ''}
       ${lastStr(e) ? `<p class="last">${esc(lastStr(e))}</p>` : ''}
       <div class="gym-dots">${sets.map((z, i) => `<i class="${z.done ? 'on' : i === cur ? 'cur' : ''}"></i>`).join('')}</div>
       ${allDone ? `<div class="card done-soft center"><h2>Exercício concluído ✓</h2></div>` : `
@@ -822,6 +823,18 @@ const actions = {
   async exDel(el) { const i = +el.dataset.i, arr = S().workouts[U.editAB].exercises; if (await ui.confirm('Remover exercício?', esc(arr[i].name), 'Remover')) store.update(() => arr.splice(i, 1)); },
   exAdd() { store.update((s) => s.workouts[U.editAB].exercises.push(ex(`${U.editAB.toLowerCase()}${uid()}`, 'Novo exercício', 3, 10, 12, 60))); setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50); },
   async wReset() { if (await ui.confirm(`Restaurar Treino ${U.editAB}?`, 'A lista volta ao padrão do plano (o histórico é mantido).', 'Restaurar')) store.update((s) => { s.workouts[U.editAB] = deepClone(DEFAULT_WORKOUTS[U.editAB]); }); },
+  howTo(el) {
+    const id = el.dataset.id, m = moves.get(id);
+    const e = Object.values(S().workouts).flatMap((w) => w.exercises).find((x) => x.id === id);
+    if (!m || !e) return;
+    const q = encodeURIComponent(`${e.name.replace(/\(.*?\)/g, '')} execução correta`);
+    ui.sheet(`<h2>${esc(e.name)}</h2>
+      <div class="mv-box mt-s">${moves.svg(id, 300)}</div>
+      <div class="mv-meta small"><div><b>Aparelho</b><span>${esc(m.machine)}</span></div><div><b>Trabalha</b><span>${esc(m.muscles)} <span class="muted">(em laranja)</span></span></div><div><b>Séries</b><span>${exTarget(e)} · descanso ${e.rest}s</span></div></div>
+      ${e.tip ? `<p class="note">💡 ${esc(e.tip)}</p>` : ''}
+      <p class="small muted mt-s">${m.hold ? 'Segure a posição pelo tempo indicado, respirando.' : 'Suba em ~1 s, segure um instante e desça devagar (~2 s).'} Dúvida na máquina? Pergunte ao instrutor.</p>
+      <a class="btn ghost wide mt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Ver vídeo no YouTube</a>`);
+  },
   plateCalc() {
     ui.sheet(`<h2>Calculadora de anilhas</h2>
       <div class="grid2"><label><span class="lbl">Carga alvo (kg)</span><input class="inp" id="pcT" inputmode="decimal" placeholder="60" data-bind="plate" autofocus></label>

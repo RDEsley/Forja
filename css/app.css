@@ -526,3 +526,25 @@ label > .lbl { margin-top: 8px; }
   .badges { grid-template-columns: repeat(3, 1fr); }
   .water { flex-direction: column; } .water-btns { width: 100%; }
 }
+
+/* ---------- animações dos exercícios ---------- */
+.mv { display: block; max-width: 100%; height: auto; overflow: visible; }
+.mv-floor { stroke: var(--track); stroke-width: 3; stroke-linecap: round; }
+.mv-eq { fill: var(--card2); stroke: var(--ink); stroke-width: 2.5; }
+.mv-eqs { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linecap: round; opacity: .55; }
+.mv-pad { fill: var(--purple); stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+path.mv-pad { fill: none; stroke: var(--purple); stroke-width: 9; }
+.mv-out { stroke: var(--ink); stroke-width: 11; stroke-linecap: round; }
+.mv-limb { stroke: #f3f4f8; stroke-width: 6.5; stroke-linecap: round; }
+.mv-back { stroke: #8b91a5; stroke-width: 6.5; stroke-linecap: round; }
+.mv-hot { stroke: var(--fire); stroke-width: 6.5; stroke-linecap: round; }
+.mv-head { fill: #f3f4f8; stroke: var(--ink); stroke-width: 3; }
+.mv-cable { stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 3 3; }
+.mv-tool { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.2; }
+.mv-rope { fill: none; stroke: var(--yellow); stroke-width: 3; stroke-linecap: round; }
+.mv-box { background: var(--card2); border: 2px solid var(--ink); border-radius: 16px; padding: 10px; display: grid; place-items: center; }
+.mv-thumb { width: 64px; flex: none; padding: 2px; border-radius: 12px; background: var(--card2); border: 2px solid var(--ink); cursor: pointer; box-shadow: var(--sh-s); }
+.mv-thumb:active { transform: translate(2px, 2px); box-shadow: none; }
+.mv-meta { display: grid; gap: 6px; margin-top: 12px; }
+.mv-meta div { display: flex; gap: 8px; } .mv-meta b { min-width: 74px; color: var(--muted); font-weight: 600; font-size: .85rem; }
+.gym .mv-box { margin-top: 12px; }

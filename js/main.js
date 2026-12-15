@@ -3,7 +3,7 @@
    FORJA — roteamento por hash, render, eventos e inicialização
    ============================================================ */
 
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 
 const ROUTES = {
   hoje: { tab: 'hoje', view: 'hoje' },
