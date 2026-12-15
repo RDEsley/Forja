@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Forja — treino, corrida e dieta</title>
+  <meta name="description" content="App pessoal de treino, corrida, dieta e água. Funciona offline.">
+  <meta name="theme-color" content="#0e0f14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#view">Pular para o conteúdo</a>
+
+  <header class="top">
+    <a href="#hoje" class="brand" aria-label="Forja — início">
+      <svg viewBox="0 0 102 110" width="26" height="28" aria-hidden="true"><path d="M51 4c10 18 34 28 33 60-1 26-16 40-33 40S17 92 17 67c0-17 12-24 14-40 7 10 10 15 14 17-1-15 0-27 6-40z" fill="#ff6b2c" stroke="#07080b" stroke-width="7" stroke-linejoin="round"/><path d="M51 46c6 10 18 15 17 32-1 13-8 20-17 20s-17-7-17-19c0-9 6-12 8-20 3 4 5 6 7 7 0-8 0-14 2-20z" fill="#ffc83d"/></svg>
+      <b>FORJA</b>
+    </a>
+    <a href="#conquistas" id="topLvl" class="top-lvl" aria-label="Nível"></a>
+    <a href="#config" id="topCloud" class="iconbtn cloud none" aria-label="Nuvem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A4 4 0 0 1 17.5 18z"/></svg></a>
+    <a href="#config" class="iconbtn" aria-label="Configurações"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
+  </header>
+
+  <button id="updateBar" class="update-bar" hidden>✨ Nova versão disponível — toque para atualizar</button>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div id="restbar" class="restbar" role="timer" aria-live="polite">
+    <div class="rb-fill"></div>
+    <div class="rb-row">
+      <div><span class="rb-label">Descanso</span><b class="rb-time">0:00</b></div>
+      <div class="row gap-s"><button id="rbAdd" class="btn sm">+15s</button><button id="rbSkip" class="btn sm ghost">Pular</button></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <nav id="nav" class="nav" aria-label="Navegação principal"></nav>
+
+  <noscript><p style="padding:20px;color:#fff">A Forja precisa de JavaScript ativado.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
