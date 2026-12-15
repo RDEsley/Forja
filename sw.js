@@ -1,6 +1,6 @@
 /* FORJA — service worker: app shell em cache (cache-first), funciona offline.
    Ao mudar qualquer arquivo do app, aumente CACHE_VERSION para publicar a atualização. */
-const CACHE_VERSION = 'forja-v1.2.0';
+const CACHE_VERSION = 'forja-v1.3.1';
 const SHELL = [
   './',
   './index.html',

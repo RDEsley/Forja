@@ -1,33 +1,63 @@
+<div align="center">
+
+<img src="icons/icon-192.png" width="96" alt="Brasa, o mascote da Forja">
+
 # 🔥 Forja
 
-App pessoal (PWA) de **treino, corrida, dieta e água** — mobile-first, visual cartoon escuro, funciona **offline** e faz **backup na nuvem** quando há internet.
+**Treino, corrida, dieta e água num app só — feito para o celular, funciona offline.**
 
-## Funcionalidades
-- **Hoje**: treino/corrida do dia, água (anel), dieta, creatina, próxima refeição, streak, nível/XP, frase do dia.
-- **Treino A/B** alternado por sessão, cargas pré-preenchidas da última vez, sugestão "↑ Suba a carga", timer de descanso com beep/vibração, **modo academia** (tela acesa, fonte grande), histórico com busca, editor de treinos, calculadora de anilhas.
-- **Corrida**: plano de 12 semanas, **timer de intervalado** em tela cheia, registro com pace, RPE, sensação e dor, alerta da regra dos 10%.
-- **Dieta**: refeições com check, refeição livre, receita do shake, lembretes.
-- **Evolução**: nota da semana, checklist automático, metas, desafio semanal, fechamento com reflexão e imagem para compartilhar; peso com linha de meta, km/semana, carga por exercício, medidas, reavaliação mensal, calendário; XP, níveis, 24 medalhas e recordes.
+[**▶ Abrir o app**](https://rdesley.github.io/ProjetoDemonHunter/) · [Como instalar](#-instalar-no-android) · [Backup na nuvem](#%EF%B8%8F-backup-na-nuvem-grátis)
 
-## Rodar localmente
+![PWA](https://img.shields.io/badge/PWA-offline-ff6b2c?style=flat-square) ![Vanilla JS](https://img.shields.io/badge/JS-sem%20frameworks-ffc83d?style=flat-square) ![Peso](https://img.shields.io/badge/peso-~150%20KB-2ee6a0?style=flat-square) ![Idioma](https://img.shields.io/badge/idioma-pt--BR-4cc2ff?style=flat-square)
+
+<img src="docs/banner.png" alt="Telas do app: Hoje, treino com o mascote comemorando, modo academia, timer de intervalado, dieta e conquistas">
+
+</div>
+
+## O que tem
+
+| | |
+|---|---|
+| 🏋️ **Treino A/B** | Alterna sozinho, puxa a carga da última vez, sugere **↑ subir a carga**, timer de descanso com beep e vibração, **modo academia** (tela acesa, letra grande) e calculadora de anilhas. |
+| 🔥 **Brasa, o mascote** | Reage a cada série marcada, comemora exercício fechado e recorde pessoal, e muda de humor conforme o seu dia. |
+| 🏃 **Corrida** | Plano de 12 semanas, **timer de intervalado** em tela cheia (forte/trote com cores e som), pace automático e alerta da regra dos 10%. |
+| 🍽️ **Dieta e água** | Refeições do dia com check, receita do shake, refeição livre, anel de água e lembretes. |
+| 📈 **Evolução** | Nota da semana, checklist automático, metas, fechamento semanal com imagem para compartilhar, gráficos de peso, km e carga, calendário. |
+| 🏅 **Conquistas** | XP, 6 níveis (Recruta → Lenda), 24 medalhas, recordes pessoais e desafio da semana. |
+
+<details>
+<summary><b>Mais telas</b></summary>
+<br>
+<p align="center">
+<img src="docs/screens/treino.png" width="200"> <img src="docs/screens/corrida.png" width="200"> <img src="docs/screens/semana.png" width="200"> <img src="docs/screens/progresso.png" width="200">
+</p>
+</details>
+
+## 📱 Instalar no Android
+1. Abra **https://rdesley.github.io/ProjetoDemonHunter/** no Chrome.
+2. Menu **⋮ → Adicionar à tela inicial** (ou *Instalar app*).
+3. Pronto: abre como app e funciona sem internet.
+
+## ☁️ Backup na nuvem (grátis)
+Os dados ficam sempre no celular. Para ter cópia na nuvem, o app usa um **Gist privado do seu GitHub**:
+1. Crie um token em [github.com/settings/tokens/new?scopes=gist](https://github.com/settings/tokens/new?scopes=gist&description=Forja) (só a permissão **gist**, sem expiração).
+2. No app: **Configurações → Nuvem** → cole o token → **Conectar**.
+3. Em outro aparelho, use o mesmo token para puxar os dados.
+
+Também dá para exportar/importar um JSON em Configurações.
+
+## 🛠️ Desenvolvimento
+Sem build, sem dependências — é só HTML, CSS e JavaScript.
 ```bash
 python -m http.server 8080   # abra http://localhost:8080
 ```
-(Abrir o `index.html` direto também funciona, mas sem modo offline/instalação.)
+| Arquivo | Papel |
+|---|---|
+| `js/core.js` | utilidades, datas locais, dados do plano, `store` (localStorage) |
+| `js/logic.js` | regras do plano, métricas, XP, medalhas, recordes |
+| `js/ui.js` | ícones, mascote, toasts, timers, gráficos SVG |
+| `js/services.js` | lembretes e sincronização com o Gist |
+| `js/views.js` | telas e ações |
+| `sw.js` | cache offline — **aumente `CACHE_VERSION` a cada publicação** |
 
-## Publicar no GitHub Pages
-1. Envie os arquivos para o repositório (branch `main`).
-2. GitHub → **Settings → Pages** → Source: *Deploy from a branch* → `main` / `(root)`.
-3. Aguarde e abra `https://<usuario>.github.io/<repo>/`.
-4. No Android (Chrome): menu ⋮ → **Adicionar à tela inicial / Instalar app**.
-5. Atualizou o código? Aumente `CACHE_VERSION` em `sw.js` — o app mostra "Nova versão disponível".
-
-## Backup na nuvem (GitHub Gist, grátis)
-1. Crie um token em https://github.com/settings/tokens/new?scopes=gist (só a permissão **gist**, sem expiração).
-2. No app: Configurações → Nuvem → cole o token → **Conectar**.
-3. O app cria um Gist **privado** `forja-data.json` e sincroniza sozinho quando há internet.
-4. Em outro aparelho, use o mesmo token: ele encontra o Gist e pergunta se quer baixar os dados.
-
-Os dados ficam sempre no aparelho (localStorage); com login, cada alteração é enviada à nuvem e outro aparelho baixa tudo ao entrar. Há também exportar/importar JSON.
-
-> Guia geral, não substitui avaliação médica ou de nutricionista.
+> Guia geral de treino e alimentação; não substitui avaliação médica ou de nutricionista.

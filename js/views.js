@@ -751,7 +751,10 @@ const actions = {
       // PR na hora
       const best = Math.max(0, ...S().sessions.flatMap((s) => s.exercises.filter((e) => e.exId === id).flatMap((e) => e.sets.filter((z) => z.done).map((z) => (def.unit === 'sec' ? num(z.reps) : num(z.kg))))));
       const v = def.unit === 'sec' ? num(set.reps) : num(set.kg);
-      if (best && v > best && !a.prShown?.[id]) { (a.prShown ||= {})[id] = 1; ui.toast(`🏆 PR! ${esc(def.name)}: ${fmt(v, 1)} ${def.unit === 'sec' ? 's' : 'kg'}`, { ms: 4000 }); ui.beep(2, 1040); }
+      if (best && v > best && !a.prShown?.[id]) { (a.prShown ||= {})[id] = 1; ui.toast(`🏆 PR! ${esc(def.name)}: ${fmt(v, 1)} ${def.unit === 'sec' ? 's' : 'kg'}`, { ms: 4000 }); ui.beep(2, 1040); ui.cheer('pr', `${def.name}: ${fmt(v, 1)} ${def.unit === 'sec' ? 's' : 'kg'}`); }
+      else if (allDone) ui.cheer('ex', def.name);
+      else if (a.ex[id].filter((z) => !z.done).length === 1) ui.cheer('last');
+      else ui.cheer('set', `Série ${i + 1} · ${def.unit === 'sec' ? `${num(set.reps)}s` : `${fmt(num(set.kg), 1)} kg × ${num(set.reps)}`}`);
       timer.start(def.rest || 60, allDone ? 'Descanso · próximo exercício' : `Descanso · ${def.name || ''}`);
       if (allDone && a.gym) { const defs = S().workouts[a.type].exercises.filter((e) => a.ex[e.id] && (!e.optional || a.open[e.id])); if (U.gymIdx < defs.length - 1) U.gymIdx++; }
     } else { set.done = false; logic.revoke(key); timer.stop(false); }

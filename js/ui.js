@@ -236,6 +236,26 @@ const ui = {
     document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
   },
 
+  // mascote reage (balão no canto) — séries, exercício completo, recorde
+  _cheerT: null,
+  cheer(kind = 'set', extra = '') {
+    const L = {
+      set: ['Boa! 💪', 'Mais uma!', 'Isso aí!', 'Tá voando!', 'Foco!', 'Bonito!', 'Segue firme!', 'Respira e vai!'],
+      last: ['Última! Capricha!', 'Só falta uma!'],
+      ex: ['Exercício fechado! 🔥', 'Riscado da lista!', 'Próximo!'],
+      pr: ['RECORDE!! 🏆', 'Novo PR! Que monstro!'],
+      done: ['Treino completo! 🎉'],
+    }[kind] || ['Boa!'];
+    const mood = kind === 'pr' || kind === 'ex' || kind === 'done' ? 'fire' : kind === 'last' ? 'wow' : 'happy';
+    let el = $('#cheer');
+    if (!el) { el = document.createElement('div'); el.id = 'cheer'; el.className = 'cheer'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+    el.innerHTML = `<div class="cheer-bubble">${esc(L[(Math.random() * L.length) | 0])}${extra ? `<small>${esc(extra)}</small>` : ''}</div>${mascot(mood, 64)}`;
+    el.className = `cheer in k-${kind}`;
+    void el.offsetWidth; el.classList.add('go');
+    clearTimeout(ui._cheerT);
+    ui._cheerT = setTimeout(() => { el.classList.remove('in', 'go'); el.classList.add('out'); }, kind === 'pr' ? 2600 : 1700);
+  },
+
   badgePop(b) {
     ui.vibe([30, 40, 30]); ui.beep(3, 660); ui.confetti(1200);
     ui.sheet(`<div class="center pop-big">${badgeSvg(b)}<h2>Medalha desbloqueada!</h2><p class="big-name">${esc(b.name)}</p><p class="muted">${esc(b.hint)}</p><button class="btn fire wide mt" data-act="closeSheet">Bora!</button></div>`, { cls: 'celebrate' });

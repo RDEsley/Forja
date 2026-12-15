@@ -430,10 +430,10 @@ label > .lbl { margin-top: 8px; }
 /* ---------- timer de descanso ---------- */
 .restbar {
   position: fixed; left: 50%; bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom)); z-index: 29;
-  width: calc(100% - 20px); max-width: 460px; transform: translate(-50%, 160%); transition: transform .3s cubic-bezier(.2, 1.3, .4, 1);
+  width: calc(100% - 20px); max-width: 460px; transform: translate(-50%, 260%); visibility: hidden; transition: transform .3s cubic-bezier(.2, 1.3, .4, 1), visibility 0s .3s;
   background: var(--yellow); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: var(--sh); overflow: hidden;
 }
-.restbar.on { transform: translate(-50%, 0); }
+.restbar.on { transform: translate(-50%, 0); visibility: visible; transition: transform .3s cubic-bezier(.2, 1.3, .4, 1); }
 .rb-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(0, 0, 0, .12); transition: width .25s linear; }
 .rb-row { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 10px 16px; }
 .rb-label { display: block; font-size: .78rem; font-weight: 600; opacity: .8; }
@@ -467,6 +467,18 @@ label > .lbl { margin-top: 8px; }
 .plate-in .inp { text-align: center; }
 .pc-out { margin-top: 12px; padding: 10px; border-radius: 12px; background: var(--card2); border: 2px solid var(--ink); }
 .pc-sum { margin-top: 12px; font-size: 1.2rem; }
+
+/* mascote reagindo */
+.cheer { position: fixed; z-index: 45; right: max(10px, calc(50% - 230px)); bottom: calc(var(--nav-h) + 96px + env(safe-area-inset-bottom)); display: flex; align-items: flex-end; gap: 4px; pointer-events: none; opacity: 0; transform: translateX(120%) rotate(12deg); }
+.cheer.in { opacity: 1; transform: none; transition: transform .35s cubic-bezier(.2, 1.6, .4, 1), opacity .2s; }
+.cheer.out { opacity: 0; transform: translateX(120%) rotate(12deg); transition: transform .3s ease-in, opacity .3s; }
+.cheer.go .mascot { animation: cheerJump .6s cubic-bezier(.2, 1.6, .4, 1); }
+.cheer.k-pr.go .mascot { animation: cheerJump .5s cubic-bezier(.2, 1.6, .4, 1) 3; }
+.cheer-bubble { position: relative; margin-bottom: 40px; padding: 8px 12px; border-radius: 16px 16px 4px 16px; background: var(--text); color: var(--bg); border: var(--bw) solid var(--ink); box-shadow: var(--sh-s); font-weight: 700; font-size: .95rem; max-width: 190px; }
+.cheer-bubble small { display: block; font-weight: 500; font-size: .72rem; opacity: .75; }
+.cheer.k-pr .cheer-bubble { background: var(--yellow); color: var(--ink); }
+.cheer.go .cheer-bubble { animation: popIn .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes cheerJump { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-16px) scale(.92, 1.1) rotate(-6deg); } 70% { transform: translateY(0) scale(1.1, .9); } 100% { transform: none; } }
 
 /* efeitos */
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 90; }
