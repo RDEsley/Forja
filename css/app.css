@@ -135,6 +135,15 @@ main { max-width: 480px; margin: 0 auto; padding: 10px 14px 0; outline: none; }
 .mascot .m-body { transform-origin: 50% 100%; animation: bob 2.4s ease-in-out infinite; }
 .mascot.m-fire .m-body { animation: hop .9s ease-in-out infinite; }
 .mascot.m-sleep .m-body { animation: breathe 3.5s ease-in-out infinite; }
+.mascot .m-flame, .mascot .m-flame2 { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 1.8s ease-in-out infinite; }
+.mascot .m-flame2 { animation-duration: 1.3s; animation-direction: reverse; }
+.mascot.m-fire .m-flame { animation-duration: .9s; }
+.mascot.m-sleep .m-flame, .mascot.m-sleep .m-flame2 { animation-duration: 3.5s; }
+.mascot .m-ember { transform-box: fill-box; animation: ember 2.4s ease-out infinite; opacity: 0; }
+.mascot .m-ember.e2 { animation-delay: .8s; } .mascot .m-ember.e3 { animation-delay: 1.6s; }
+.mascot .m-z { animation: zz 2.6s ease-in-out infinite; }
+.mascot .m-tear { animation: tear 2s ease-in infinite; }
+.mascot .m-shadow { transform-box: fill-box; transform-origin: center; animation: shadow 2.4s ease-in-out infinite; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; border: 2px solid var(--ink); font-weight: 600; font-size: .86rem; background: var(--card2); box-shadow: var(--sh-s); }
 .chip-gym { background: var(--fire); color: var(--ink); } .chip-z2 { background: var(--blue); color: var(--ink); } .chip-interval { background: var(--yellow); color: var(--ink); } .chip-rest { background: var(--purple); color: var(--ink); }
 .lvl { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin-top: 14px; text-decoration: none; font-size: .82rem; font-weight: 600; }
@@ -480,6 +489,11 @@ label > .lbl { margin-top: 8px; }
 @keyframes hop { 0%, 100% { transform: translateY(0) scale(1.03, .97); } 40% { transform: translateY(-9px) scale(.95, 1.06); } 70% { transform: translateY(0) scale(1.06, .94); } }
 @keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .96); } }
 @keyframes flicker { 0%, 100% { transform: scale(1, 1) rotate(0); } 25% { transform: scale(.95, 1.06) rotate(-2deg); } 50% { transform: scale(1.04, .96) rotate(1deg); } 75% { transform: scale(.97, 1.04) rotate(2deg); } }
+@keyframes sway { 0%, 100% { transform: skewX(0) scaleY(1); } 30% { transform: skewX(-3deg) scaleY(1.03); } 70% { transform: skewX(3deg) scaleY(.98); } }
+@keyframes ember { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1.1); } }
+@keyframes zz { 0%, 100% { opacity: .3; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-4px); } }
+@keyframes tear { 0% { opacity: 0; transform: translateY(-4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+@keyframes shadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.85); } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
 @keyframes splash { 50% { transform: scale(.92); } }

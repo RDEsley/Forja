@@ -54,28 +54,64 @@ function badgeSvg(b, locked) {
 }
 
 // ---------- mascote: "Brasa", a chaminha da Forja ----------
+// 3 camadas de fogo com degradê, rosto expressivo, brasas flutuando.
+let _mid = 0;
+const FLAME = {
+  outer: 'M60 4C67 21 80 29 88 43C92 35 93 26 90 17C105 32 113 51 111 74C109 105 88 125 60 125C32 125 11 105 9 76C8 57 16 42 27 32C26 43 30 50 37 54C34 35 44 19 60 4Z',
+  mid: 'M60 30C65 44 77 51 83 62C86 56 86 51 85 46C93 57 98 70 97 83C95 104 80 116 60 116C40 116 25 104 23 85C22 72 28 63 35 57C36 65 40 70 45 72C44 57 50 43 60 30Z',
+  core: 'M60 62C67 73 78 79 78 94C78 107 69 114 60 114C51 114 42 107 42 94C42 83 52 77 60 62Z',
+};
 function mascot(mood = 'happy', size = 72) {
-  const eyes = {
-    happy: '<ellipse cx="40" cy="62" rx="6" ry="8" fill="#fff" stroke="#07080b" stroke-width="3"/><ellipse cx="62" cy="62" rx="6" ry="8" fill="#fff" stroke="#07080b" stroke-width="3"/><circle cx="41" cy="64" r="3.2" fill="#07080b"/><circle cx="63" cy="64" r="3.2" fill="#07080b"/>',
-    fire: '<path d="M33 58l13 4M69 58l-13 4" stroke="#07080b" stroke-width="4" stroke-linecap="round"/><ellipse cx="40" cy="66" rx="5" ry="6" fill="#fff" stroke="#07080b" stroke-width="3"/><ellipse cx="62" cy="66" rx="5" ry="6" fill="#fff" stroke="#07080b" stroke-width="3"/><circle cx="41" cy="67" r="2.8" fill="#07080b"/><circle cx="61" cy="67" r="2.8" fill="#07080b"/>',
-    sleep: '<path d="M34 64q6 5 12 0M56 64q6 5 12 0" fill="none" stroke="#07080b" stroke-width="4" stroke-linecap="round"/><text x="74" y="36" font-size="16" font-weight="800" fill="#cfd3ff" stroke="#07080b" stroke-width="1">z</text>',
-    sad: '<ellipse cx="40" cy="64" rx="5.5" ry="7" fill="#fff" stroke="#07080b" stroke-width="3"/><ellipse cx="62" cy="64" rx="5.5" ry="7" fill="#fff" stroke="#07080b" stroke-width="3"/><circle cx="40" cy="67" r="3" fill="#07080b"/><circle cx="62" cy="67" r="3" fill="#07080b"/><path d="M33 55l10-3M69 55l-10-3" stroke="#07080b" stroke-width="3.5" stroke-linecap="round"/>',
-    wow: '<circle cx="40" cy="62" r="8" fill="#fff" stroke="#07080b" stroke-width="3"/><circle cx="62" cy="62" r="8" fill="#fff" stroke="#07080b" stroke-width="3"/><circle cx="40" cy="62" r="3.5" fill="#07080b"/><circle cx="62" cy="62" r="3.5" fill="#07080b"/>',
+  const id = `m${++_mid}`;
+  const pal = {
+    happy: ['#ff3b30', '#ff6b2c', '#ff9b3d', '#ffc83d', '#fff3b0'],
+    fire: ['#ff2d55', '#ff5a1f', '#ff8a2a', '#ffd23f', '#fffbe0'],
+    sleep: ['#c2410c', '#ea7a3a', '#f4a259', '#f7c873', '#fbe7b8'],
+    sad: ['#b9342a', '#d9622b', '#ec8f45', '#f2bb60', '#f8e2a8'],
+    wow: ['#ff3b30', '#ff6b2c', '#ff9b3d', '#ffc83d', '#fff3b0'],
+  }[mood] || [];
+  const [c0, c1, c2, c3, c4] = pal.length ? pal : ['#ff3b30', '#ff6b2c', '#ff9b3d', '#ffc83d', '#fff3b0'];
+  const K = '#07080b';
+  const eye = (x, y, rx = 8, ry = 10, px = 1.5, py = 2, pr = 4.6) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="${x + px}" cy="${y + py}" r="${pr}" fill="${K}"/><circle cx="${x + px + 1.6}" cy="${y + py - 2}" r="1.7" fill="#fff"/>`;
+  const faces = {
+    happy: `${eye(47, 79)}${eye(73, 79)}
+      <path d="M50 95q10 11 20 0" fill="#7a1d12" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M55 100q5 3 10 0" fill="#ff6f86"/>`,
+    fire: `${eye(47, 81, 7.5, 8.5, 1, 1)}${eye(73, 81, 7.5, 8.5, -1, 1)}
+      <path d="M37 69l16 6M83 69l-16 6" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M47 95q13 15 26 0z" fill="#7a1d12" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 96.5h20" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`,
+    sleep: `<path d="M40 81q7 6 14 0M66 81q7 6 14 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="60" cy="99" rx="4" ry="3" fill="#7a1d12" stroke="${K}" stroke-width="3"/>
+      <g class="m-z" fill="#cfd3ff" stroke="${K}" stroke-width="1.2" font-weight="800" font-family="Fredoka, sans-serif"><text x="92" y="40" font-size="15">z</text><text x="102" y="26" font-size="11">z</text></g>`,
+    sad: `${eye(47, 81, 7, 9, 0, 3, 4.2)}${eye(73, 81, 7, 9, 0, 3, 4.2)}
+      <path d="M38 70l13-5M82 70l-13-5" stroke="${K}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M51 101q9-8 18 0" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>
+      <path class="m-tear" d="M41 90q-3 5 0 7q3-2 0-7z" fill="#4cc2ff" stroke="${K}" stroke-width="1.5"/>`,
+    wow: `${eye(46, 78, 9.5, 11, 0, 0, 4.2)}${eye(74, 78, 9.5, 11, 0, 0, 4.2)}
+      <path d="M38 62q8-5 15 0M67 62q8-5 15 0" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="60" cy="99" rx="6" ry="7.5" fill="#7a1d12" stroke="${K}" stroke-width="3.5"/>`,
   };
-  const mouth = {
-    happy: '<path d="M42 76q9 9 18 0" fill="#7a1d12" stroke="#07080b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
-    fire: '<path d="M40 76q11 12 22 0z" fill="#7a1d12" stroke="#07080b" stroke-width="3.5" stroke-linejoin="round"/><path d="M45 77h12" stroke="#fff" stroke-width="3"/>',
-    sleep: '<path d="M47 79q4 2 8 0" fill="none" stroke="#07080b" stroke-width="3.5" stroke-linecap="round"/>',
-    sad: '<path d="M43 82q8-7 16 0" fill="none" stroke="#07080b" stroke-width="3.5" stroke-linecap="round"/>',
-    wow: '<ellipse cx="51" cy="80" rx="5" ry="6" fill="#7a1d12" stroke="#07080b" stroke-width="3.5"/>',
-  };
-  const body = mood === 'sleep' ? ['#ff9a5c', '#ffd27a'] : mood === 'sad' ? ['#e0703f', '#f3b26b'] : ['#ff6b2c', '#ffc83d'];
-  return `<svg class="mascot m-${mood}" width="${size}" height="${size * 1.08}" viewBox="0 0 102 110" aria-hidden="true">
+  const embers = mood === 'sleep' ? '' : `<g class="m-embers">
+      <circle class="m-ember" cx="22" cy="60" r="3" fill="${c3}" stroke="${K}" stroke-width="1.5"/>
+      <circle class="m-ember e2" cx="100" cy="58" r="2.5" fill="${c2}" stroke="${K}" stroke-width="1.5"/>
+      <circle class="m-ember e3" cx="86" cy="18" r="2" fill="${c3}" stroke="${K}" stroke-width="1.2"/></g>`;
+  return `<svg class="mascot m-${mood}" width="${size}" height="${size * 1.08}" viewBox="0 0 120 130" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>
+      <radialGradient id="${id}c" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="${c4}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
+    </defs>
+    <ellipse cx="60" cy="126" rx="30" ry="3.5" fill="#000" opacity=".3" class="m-shadow"/>
+    ${embers}
     <g class="m-body">
-      <path d="M51 4c10 18 34 28 33 60-1 26-16 40-33 40S17 92 17 67c0-17 12-24 14-40 7 10 10 15 14 17-1-15 0-27 6-40z" fill="${body[0]}" stroke="#07080b" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M51 46c6 10 18 15 17 32-1 13-8 20-17 20s-17-7-17-19c0-9 6-12 8-20 3 4 5 6 7 7 0-8 0-14 2-20z" fill="${body[1]}"/>
-      ${eyes[mood] || eyes.happy}${mouth[mood] || mouth.happy}
-      <ellipse cx="31" cy="74" rx="5" ry="3" fill="#ff3d6e" opacity=".55"/><ellipse cx="71" cy="74" rx="5" ry="3" fill="#ff3d6e" opacity=".55"/>
+      <path class="m-flame" d="${FLAME.outer}" fill="url(#${id}a)" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+      <path class="m-flame2" d="${FLAME.mid}" fill="url(#${id}b)"/>
+      <path d="${FLAME.core}" fill="url(#${id}c)"/>
+      <path d="M24 70C22 84 28 98 38 106" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+      <path d="M57 14c-6 10-10 18-11 27" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+      ${faces[mood] || faces.happy}
+      <ellipse cx="36" cy="92" rx="6" ry="3.5" fill="#ff3d6e" opacity=".5"/><ellipse cx="84" cy="92" rx="6" ry="3.5" fill="#ff3d6e" opacity=".5"/>
     </g>
   </svg>`;
 }
