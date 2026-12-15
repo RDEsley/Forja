@@ -608,22 +608,15 @@ const views = {
     const f = (id, label, val, mode = 'numeric', type = 'text') => `<label><span class="lbl">${label}</span><input class="inp" id="${id}" type="${type}" ${type === 'text' ? `inputmode="${mode}"` : ''} value="${esc(val)}"></label>`;
     const sc = sync.cfg;
     let cloud = '';
-    if (!sync.configured()) {
-      cloud = `<p class="small">Para não perder nada, o app salva tudo no celular e, quando houver internet, envia uma cópia para a nuvem (Supabase, grátis).</p>
-        <details class="mt-s"><summary class="small">Configurar servidor</summary>
-        <label class="lbl">URL do projeto Supabase</label><input class="inp" id="sUrl" placeholder="https://xxxx.supabase.co" value="${esc(sc.url || '')}">
-        <label class="lbl">Chave pública (anon / publishable)</label><input class="inp" id="sKey" placeholder="eyJ... ou sb_publishable_..." value="${esc(sc.key || '')}">
-        <button class="btn fire wide mt-s" data-act="syncCfg">Salvar servidor</button>
-        <p class="small muted mt-s">Passo a passo no README do projeto (cria a tabela com o arquivo supabase/schema.sql).</p></details>`;
-    } else if (!sync.ready()) {
-      cloud = `<p class="small">Entre com seu e-mail. Você recebe um link (ou código de 6 dígitos) para conectar este aparelho.</p>
-        <label class="lbl">E-mail</label><input class="inp" id="sEmail" type="email" autocomplete="email" value="${esc(sc.email || '')}">
-        <button class="btn fire wide mt-s" data-act="syncSend">Enviar link de acesso</button>
-        <label class="lbl">Código do e-mail (se vier um código)</label><div class="row gap-s"><input class="inp grow" id="sCode" inputmode="numeric" maxlength="10" placeholder="123456"><button class="btn ghost" data-act="syncVerify">Entrar</button></div>
-        <button class="link small mt-s" data-act="syncForget">trocar servidor</button>`;
+    if (!sync.ready()) {
+      cloud = `<p class="small">Tudo fica salvo no celular. Para não perder nada, o app guarda uma cópia num <b>Gist privado do seu GitHub</b> (grátis) sempre que houver internet.</p>
+        <ol class="tips small"><li>Abra <a href="https://github.com/settings/tokens/new?scopes=gist&description=Forja" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (já vem com a permissão <b>gist</b> marcada).</li><li>Em <i>Expiration</i> escolha <b>No expiration</b> e toque em <b>Generate token</b>.</li><li>Copie o token (ghp_...) e cole abaixo.</li></ol>
+        <label class="lbl" for="sTok">Token do GitHub</label><input class="inp" id="sTok" type="password" autocomplete="off" placeholder="ghp_...">
+        <button class="btn fire wide mt-s" data-act="syncConnect">${icon('cloud')} Conectar</button>
+        <p class="small muted mt-s">Use o mesmo token no outro aparelho para puxar os dados. O token só dá acesso aos seus gists.</p>`;
     } else {
       const st = { idle: 'Pronto', syncing: 'Sincronizando…', ok: 'Sincronizado ✓', error: `Erro: ${esc(sync.err)}`, offline: 'Sem internet — envia quando voltar', off: '' }[sync.status];
-      cloud = `<p class="small">Conectado como <b>${esc(sc.session.user?.email || sc.email || '')}</b></p>
+      cloud = `<p class="small">Conectado ao GitHub como <b>${esc(sc.user || '')}</b> (Gist privado)</p>
         <p class="small muted">${st}${sc.lastOkAt ? ` · última vez ${new Date(sc.lastOkAt).toLocaleString('pt-BR')}` : ''}</p>
         <div class="row gap mt-s"><button class="btn fire grow" data-act="syncNow">${icon('cloud')} Sincronizar agora</button><button class="btn ghost grow" data-act="syncLogout">Sair</button></div>`;
     }
@@ -661,7 +654,7 @@ const views = {
         <p class="small muted mt-s">Semana-tipo: Seg corrida Z2 · Ter academia · Qua intervalado · Qui academia · Sex Z2 opcional · Sáb academia · Dom descanso.</p>`,
       `<div class="center">${mascot('wow', 100)}<h1>Lembretes</h1><p class="muted">Avisos de refeição e água (com o app aberto ou recente). Opcional.</p></div>
         <button class="btn ghost wide" data-act="askNotif">${icon('bell')} Ativar lembretes</button>
-        <p class="small muted mt">Dica: no Chrome, toque em ⋮ → “Adicionar à tela inicial” para usar como app, offline. Backup na nuvem: Configurações → Nuvem.</p>`,
+        <p class="small muted mt">Dica: no Chrome, toque em ⋮ → “Adicionar à tela inicial” para usar como app, offline. Backup na nuvem (GitHub, grátis): Configurações → Nuvem.</p>`,
     ];
     return `<div class="onb"><div class="onb-dots">${[0, 1, 2].map((i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>
       <div class="onb-body pop">${steps[step]}</div>
@@ -939,25 +932,12 @@ const actions = {
     if (!(await ui.confirm('Tem certeza absoluta?', 'Não dá para desfazer. Exporte um backup antes, se quiser.', 'Sim, apagar tudo'))) return;
     store.reset(); sync.cfg.lastSyncAt = 0; sync.saveCfg(); location.hash = '#hoje'; location.reload();
   },
-  syncCfg() {
-    const url = $('#sUrl').value.trim(), key = $('#sKey').value.trim();
-    if (!/^https:\/\/.+/.test(url) || key.length < 20) { ui.toast('Confira a URL (https://...) e a chave pública.', { type: 'err' }); return; }
-    sync.cfg.url = url; sync.cfg.key = key; sync.saveCfg(); app.render(); ui.toast('Servidor salvo ✓');
-  },
-  syncForget() { sync.cfg = {}; sync.saveCfg(); sync.status = 'off'; app.render(); },
-  async syncSend(el) {
-    const email = $('#sEmail').value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) { ui.toast('E-mail inválido', { type: 'err' }); return; }
-    el.disabled = true; el.textContent = 'Enviando…';
-    try { await sync.sendCode(email); ui.toast('📧 Enviado! Abra o e-mail neste celular e toque no link (ou digite o código).', { ms: 6000 }); }
-    catch (e) { ui.toast(`Erro: ${esc(e.message)}`, { type: 'err', ms: 5000 }); }
-    el.disabled = false; el.textContent = 'Enviar link de acesso';
-  },
-  async syncVerify() {
-    const email = ($('#sEmail').value || sync.cfg.email || '').trim(), code = $('#sCode').value.trim();
-    if (!email || !code) { ui.toast('Informe e-mail e código.', { type: 'err' }); return; }
-    try { await sync.verify(email, code); ui.toast('☁ Conectado!'); app.render(); sync.run({ manual: true }); }
-    catch (e) { ui.toast(`Código inválido: ${esc(e.message)}`, { type: 'err', ms: 5000 }); }
+  async syncConnect(el) {
+    const tok = $('#sTok').value.trim();
+    if (tok.length < 20) { ui.toast('Cole o token do GitHub.', { type: 'err' }); return; }
+    el.disabled = true; el.textContent = 'Conectando…';
+    try { await sync.connect(tok); ui.toast(`☁ Conectado como ${esc(sync.cfg.user)}`); app.render(); sync.run({ manual: true }); }
+    catch (e) { sync.cfg = {}; sync.saveCfg(); ui.toast(`Não conectou: ${esc(e.message)}`, { type: 'err', ms: 5000 }); el.disabled = false; el.textContent = 'Conectar'; }
   },
   syncNow() { sync.run({ manual: true }); },
   async syncLogout() { if (await ui.confirm('Sair da nuvem?', 'Os dados continuam neste aparelho; só para de sincronizar.', 'Sair', false)) { sync.logout(); app.render(); } },

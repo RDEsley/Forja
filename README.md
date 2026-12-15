@@ -1,4 +1,4 @@
-﻿# 🔥 Forja
+# 🔥 Forja
 
 App pessoal (PWA) de **treino, corrida, dieta e água** — mobile-first, visual cartoon escuro, funciona **offline** e faz **backup na nuvem** quando há internet.
 
@@ -22,12 +22,11 @@ python -m http.server 8080   # abra http://localhost:8080
 4. No Android (Chrome): menu ⋮ → **Adicionar à tela inicial / Instalar app**.
 5. Atualizou o código? Aumente `CACHE_VERSION` em `sw.js` — o app mostra "Nova versão disponível".
 
-## Backup na nuvem (Supabase, grátis)
-1. Crie um projeto em supabase.com.
-2. SQL Editor → rode `supabase/schema.sql`.
-3. Authentication → URL Configuration → **Site URL** = URL do GitHub Pages (e adicione-a em *Redirect URLs*).
-4. Copie *Project URL* e a chave **anon/publishable** para `js/config.js` (ou cole no app em Configurações → Nuvem).
-5. No app: Configurações → Nuvem → seu e-mail → toque no link recebido.
+## Backup na nuvem (GitHub Gist, grátis)
+1. Crie um token em https://github.com/settings/tokens/new?scopes=gist (só a permissão **gist**, sem expiração).
+2. No app: Configurações → Nuvem → cole o token → **Conectar**.
+3. O app cria um Gist **privado** `forja-data.json` e sincroniza sozinho quando há internet.
+4. Em outro aparelho, use o mesmo token: ele encontra o Gist e pergunta se quer baixar os dados.
 
 Os dados ficam sempre no aparelho (localStorage); com login, cada alteração é enviada à nuvem e outro aparelho baixa tudo ao entrar. Há também exportar/importar JSON.
 

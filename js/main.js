@@ -3,7 +3,7 @@
    FORJA — roteamento por hash, render, eventos e inicialização
    ============================================================ */
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 
 const ROUTES = {
   hoje: { tab: 'hoje', view: 'hoje' },
@@ -89,7 +89,6 @@ const app = {
     sync.load();
     app.applyTheme();
     app.shell();
-    await sync.fromHash();
     logic._lastLevel = logic.level().idx;
     logic.afterChange();
     window.addEventListener('hashchange', () => { ui.closeSheet(true); app.render(); });
