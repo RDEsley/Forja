@@ -33,6 +33,9 @@
 </p>
 </details>
 
+## 👤 Para qualquer pessoa usar
+No primeiro acesso o app pergunta nome, sexo, idade, altura e peso e **calcula as metas** (calorias para ganho de massa, proteína 2 g/kg, água ~35 ml/kg). Tudo é ajustável em Configurações, inclusive *Recalcular metas* pelo peso atual. Os treinos A/B e o cardápio vêm do plano padrão e podem ser editados no próprio app. Cada pessoa tem os próprios dados, salvos só no aparelho dela (e no Gist dela, se ativar).
+
 ## 📱 Instalar no Android
 1. Abra **https://rdesley.github.io/ProjetoDemonHunter/** no Chrome.
 2. Menu **⋮ → Adicionar à tela inicial** (ou *Instalar app*).
@@ -59,5 +62,7 @@ python -m http.server 8080   # abra http://localhost:8080
 | `js/services.js` | lembretes e sincronização com o Gist |
 | `js/views.js` | telas e ações |
 | `sw.js` | cache offline — **aumente `CACHE_VERSION` a cada publicação** |
+
+Licença [MIT](LICENSE). Fonte Fredoka sob SIL OFL 1.1.
 
 > Guia geral de treino e alimentação; não substitui avaliação médica ou de nutricionista.

@@ -138,6 +138,13 @@ const REVIEW_ITEMS = [
   'Foto de frente/lado/costas na mesma luz',
 ];
 
+// metas sugeridas a partir do corpo (Mifflin-St Jeor x atividade + superávit para ganho de massa)
+function suggestGoals({ sex = 'M', age = 25, height = 175, weight = 70 }) {
+  const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'F' ? -161 : 5);
+  const water = Math.max(2000, Math.round((35 * weight) / 100) * 100);
+  return { kcal: Math.round((bmr * 1.55 + 400) / 50) * 50, protein: Math.round((2 * weight) / 5) * 5, water, waterTrain: water + 500 };
+}
+
 // ---------- store (localStorage + versionamento) ----------
 const SCHEMA_VERSION = 1;
 
@@ -146,7 +153,7 @@ function defaultState() {
   return {
     schemaVersion: SCHEMA_VERSION,
     profile: {
-      name: 'Richard', age: 21, height: 176, startWeight: 50,
+      name: '', sex: 'M', age: 25, height: 175, startWeight: 70,
       kcal: 3000, protein: 100, water: 2500, waterTrain: 3000,
       startDate: today, theme: 'dark', onboarded: false, warmup: 5,
     },
@@ -156,7 +163,7 @@ function defaultState() {
     active: null,
     runs: [],
     days: {},
-    weights: [{ date: today, kg: 50 }],
+    weights: [],
     measures: [],
     weeks: {},
     reviews: {},

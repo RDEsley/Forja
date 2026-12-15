@@ -47,7 +47,7 @@ const views = {
 
     out += card(`<div class="hero">
         <div class="hero-m">${mascot(mood, 78)}</div>
-        <div class="hero-t"><p class="muted small">${greet}, ${esc(s.profile.name)}</p><h1>${D.long(t)}</h1>
+        <div class="hero-t"><p class="muted small">${greet}${s.profile.name ? `, ${esc(s.profile.name)}` : ''}</p><h1>${D.long(t)}</h1>
         <span class="chip chip-${type.kind}">${type.icon} ${label}</span></div>
       </div>
       <a href="#conquistas" class="lvl" aria-label="Nível ${esc(lv.name)}"><span class="lvl-n">Nv. ${lv.idx + 1} · ${esc(lv.name)}</span>${bar(lv.pct, 'var(--yellow)', 'Progresso de nível')}<span class="lvl-x">${fmt(lv.xp)} / ${fmt(lv.to)} XP</span></a>
@@ -626,7 +626,7 @@ const views = {
         <div class="grid3">${f('cAge', 'Idade', p.age)}${f('cHeight', 'Altura (cm)', p.height)}${f('cStartW', 'Peso inicial', p.startWeight, 'decimal')}</div>
         <div class="grid2">${f('cKcal', 'Calorias/dia', p.kcal)}${f('cProt', 'Proteína (g)', p.protein)}${f('cWater', 'Água base (ml)', p.water)}${f('cWaterT', 'Água dia de treino', p.waterTrain)}</div>
         <div class="grid2">${f('cStart', 'Início do plano', p.startDate, '', 'date')}${f('cWarm', 'Aquecimento (min)', p.warmup || 5)}</div>
-        <button class="btn fire wide mt" data-act="saveProfile">Salvar</button>`)}
+        <div class="row gap mt"><button class="btn ghost grow" data-act="recalcGoals">Recalcular metas</button><button class="btn fire grow" data-act="saveProfile">Salvar</button></div>`)}
       ${card(`<div class="row between center-v"><div><b>Tema</b><p class="small muted">${p.theme === 'light' ? 'Claro' : 'Escuro'}</p></div><button class="btn ghost sm" data-act="theme">${icon(p.theme === 'light' ? 'moon' : 'sun')} Alternar</button></div>`, 'slim')}
       ${card(`${titleRow('☁ Nuvem (backup automático)')}${cloud}`)}
       ${card(`<div class="row between center-v"><div><b>🔔 Lembretes</b><p class="small muted">${notify.enabled() ? 'Ativos' : 'Desligados'}</p></div>${notify.enabled() ? '<button class="btn ghost sm" data-act="testNotif">Testar</button>' : '<button class="btn ghost sm" data-act="askNotif">Ativar</button>'}</div>`, 'slim')}
@@ -642,16 +642,21 @@ const views = {
   // =========================================================
   onboarding(step = 0) {
     const p = S().profile;
+    const sx = (v, l) => `<button class="${p.sex === v ? 'on' : ''}" data-act="onbSex" data-v="${v}">${l}</button>`;
     const steps = [
-      `<div class="center">${mascot('happy', 110)}<h1>Bem-vindo à Forja</h1><p class="muted">Treino, corrida, dieta e água num lugar só. Vamos confirmar seus dados.</p></div>
-        <label class="lbl">Nome</label><input class="inp" id="oName" value="${esc(p.name)}">
+      `<div class="center">${mascot('happy', 110)}<h1>Bem-vindo à Forja</h1><p class="muted">Treino, corrida, dieta e água num lugar só. Conta um pouco sobre você para o app calcular suas metas.</p></div>
+        <label class="lbl" for="oName">Como quer ser chamado?</label><input class="inp" id="oName" value="${esc(p.name)}" placeholder="Seu nome" autocomplete="given-name">
+        <span class="lbl">Sexo (para o cálculo de calorias)</span><div class="seg" id="oSex">${sx('M', 'Masculino')}${sx('F', 'Feminino')}</div>
         <div class="grid3"><label><span class="lbl">Idade</span><input class="inp" id="oAge" inputmode="numeric" value="${p.age}"></label>
         <label><span class="lbl">Altura (cm)</span><input class="inp" id="oH" inputmode="numeric" value="${p.height}"></label>
-        <label><span class="lbl">Peso (kg)</span><input class="inp" id="oW" inputmode="decimal" value="${p.startWeight}"></label></div>
-        <p class="small muted mt-s">Metas: ${fmt(p.kcal)} kcal · ${p.protein} g proteína · ${fmt(p.water)}–${fmt(p.waterTrain)} ml de água. Dá para ajustar depois.</p>`,
-      `<div class="center">${mascot('fire', 100)}<h1>Quando começa?</h1><p class="muted">A data de início conta as 12 semanas do plano de corrida e a reavaliação a cada 4 semanas.</p></div>
-        <label class="lbl">Início do plano</label><input class="inp" type="date" id="oStart" value="${p.startDate}">
-        <p class="small muted mt-s">Semana-tipo: Seg corrida Z2 · Ter academia · Qua intervalado · Qui academia · Sex Z2 opcional · Sáb academia · Dom descanso.</p>`,
+        <label><span class="lbl">Peso (kg)</span><input class="inp" id="oW" inputmode="decimal" value="${p.startWeight}"></label></div>`,
+      `<div class="center">${mascot('fire', 100)}<h1>Suas metas</h1><p class="muted">Calculadas para ganho de massa (superávit leve). Ajuste se quiser; dá para mudar depois em Configurações.</p></div>
+        <div class="grid2"><label><span class="lbl">Calorias/dia</span><input class="inp" id="oKcal" inputmode="numeric" value="${p.kcal}"></label>
+        <label><span class="lbl">Proteína (g)</span><input class="inp" id="oProt" inputmode="numeric" value="${p.protein}"></label>
+        <label><span class="lbl">Água (ml)</span><input class="inp" id="oWater" inputmode="numeric" value="${p.water}"></label>
+        <label><span class="lbl">Água em dia de treino</span><input class="inp" id="oWaterT" inputmode="numeric" value="${p.waterTrain}"></label></div>
+        <label class="lbl" for="oStart">Início do plano</label><input class="inp" type="date" id="oStart" value="${p.startDate}">
+        <p class="small muted mt-s">Semana-tipo: Seg corrida Z2 · Ter academia · Qua intervalado · Qui academia · Sex Z2 opcional · Sáb academia · Dom descanso. Exercícios e refeições são editáveis.</p>`,
       `<div class="center">${mascot('wow', 100)}<h1>Lembretes</h1><p class="muted">Avisos de refeição e água (com o app aberto ou recente). Opcional.</p></div>
         <button class="btn ghost wide" data-act="askNotif">${icon('bell')} Ativar lembretes</button>
         <p class="small muted mt">Dica: no Chrome, toque em ⋮ → “Adicionar à tela inicial” para usar como app, offline. Backup na nuvem (GitHub, grátis): Configurações → Nuvem.</p>`,
@@ -917,6 +922,13 @@ const actions = {
   },
 
   // ----- config -----
+  recalcGoals() {
+    const v = (id) => num($(`#${id}`).value), p = S().profile;
+    const last = [...S().weights].sort((a, b) => b.date.localeCompare(a.date))[0];
+    const g = suggestGoals({ sex: p.sex, age: v('cAge') || p.age, height: v('cHeight') || p.height, weight: last ? last.kg : v('cStartW') || p.startWeight });
+    $('#cKcal').value = g.kcal; $('#cProt').value = g.protein; $('#cWater').value = g.water; $('#cWaterT').value = g.waterTrain;
+    ui.toast('Metas recalculadas pelo peso atual. Toque em Salvar.');
+  },
   saveProfile() {
     const v = (id) => $(`#${id}`).value;
     const startDate = v('cStart') || D.today();
@@ -946,10 +958,15 @@ const actions = {
   async syncLogout() { if (await ui.confirm('Sair da nuvem?', 'Os dados continuam neste aparelho; só para de sincronizar.', 'Sair', false)) { sync.logout(); app.render(); } },
 
   // ----- onboarding -----
+  onbSex(el) { S().profile.sex = el.dataset.v; $$('#oSex button').forEach((b) => b.classList.toggle('on', b === el)); },
   onb(el) {
     const s = +el.dataset.s, p = S().profile;
-    if ($('#oName')) { p.name = $('#oName').value.trim() || p.name; p.age = num($('#oAge').value) || p.age; p.height = num($('#oH').value) || p.height; const w = num($('#oW').value); if (w) { p.startWeight = w; const first = S().weights[0]; if (S().weights.length === 1 && first) first.kg = w; } }
-    if ($('#oStart')) { p.startDate = $('#oStart').value || p.startDate; const first = S().weights[0]; if (S().weights.length === 1 && first && first.date > p.startDate) first.date = p.startDate; }
+    if ($('#oName')) {
+      p.name = $('#oName').value.trim(); p.age = num($('#oAge').value) || p.age; p.height = num($('#oH').value) || p.height; p.startWeight = num($('#oW').value) || p.startWeight;
+      Object.assign(p, suggestGoals({ sex: p.sex, age: p.age, height: p.height, weight: p.startWeight }));
+    }
+    if ($('#oKcal')) { p.kcal = num($('#oKcal').value) || p.kcal; p.protein = num($('#oProt').value) || p.protein; p.water = num($('#oWater').value) || p.water; p.waterTrain = num($('#oWaterT').value) || p.waterTrain; p.startDate = $('#oStart').value || p.startDate; }
+    if (s > 2) S().weights = S().weights.filter((w) => w.date !== p.startDate).concat({ date: p.startDate, kg: p.startWeight });
     store.save();
     if (s > 2) { p.onboarded = true; store.save(); $('#onb').remove(); app.render(); ui.confetti(1200); return; }
     $('#onb').innerHTML = views.onboarding(s);
