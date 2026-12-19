@@ -91,3 +91,18 @@ Para publicar sua própria cópia: faça um fork, ative o **GitHub Pages** (Sett
 Guia geral de treino e alimentação. **Não substitui avaliação médica nem de nutricionista.** Com IMC abaixo de 18,5, pouco apetite crônico ou dor persistente, procure um profissional.
 
 Licença [MIT](LICENSE). Fonte Fredoka sob SIL OFL 1.1.
+
+---
+
+<div align="center">
+
+<a href="https://github.com/RDEsley"><img src="https://github.com/RDEsley.png?size=200" width="100" alt="Richard Oliveira"></a>
+
+**Richard Oliveira**<br>
+Full Stack Developer · Fundador da [Fate Eight Tech](https://fateeight.com.br)
+
+[GitHub](https://github.com/RDEsley) · [LinkedIn](https://linkedin.com/in/richardesley) · [Portfólio](https://richardesley.dev)
+
+<sub>Feito com 🔥 em Brasília, DF</sub>
+
+</div>
